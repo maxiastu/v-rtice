@@ -190,7 +190,8 @@
   .examples-grid{
     display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:28px;
   }
-  @media (max-width:980px){ .examples-grid{grid-template-columns:1fr;} }
+  /* El auto-fit de arriba ya reparte las columnas segun el ancho disponible:
+     una media query fija aqui forzaria una sola columna donde caben dos. */
 
   .example-card{
     background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
@@ -211,55 +212,9 @@
     background:rgba(255,255,255,0.04); padding:4px 10px; border-radius:6px; flex:1;
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
-  .badge{
-    position:absolute; top:14px; right:14px; z-index:5;
-    font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px;
-    text-transform:uppercase; letter-spacing:0.5px;
-  }
-  .badge-normal{background:rgba(52,211,153,0.15); color:var(--green); border:1px solid rgba(52,211,153,0.3);}
-  .badge-3d{background:rgba(139,92,246,0.18); color:#c4b5fd; border:1px solid rgba(139,92,246,0.4);}
-
   .demo-body{position:relative; height:270px; overflow:hidden;}
 
-  /* Demo 1: local business */
-  .demo-cafe{
-    height:100%; padding:22px;
-    background:
-      radial-gradient(300px 180px at 80% 0%, rgba(251,191,36,0.15), transparent 60%),
-      linear-gradient(160deg,#1b1410,#161a12);
-  }
-  .demo-cafe .tag{font-size:10px; letter-spacing:1.5px; color:#f6c453; font-weight:700; text-transform:uppercase;}
-  .demo-cafe h3{margin:8px 0 6px; font-size:22px; color:#fff;}
-  .demo-cafe p{margin:0 0 16px; font-size:12.5px; color:#c9c2b4; max-width:220px;}
-  .demo-cafe .mini-btn{
-    display:inline-block; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:700;
-    background:linear-gradient(135deg,#f6c453,#e08a2b); color:#241a08;
-  }
-  .demo-cafe .float-img{
-    position:absolute; right:18px; bottom:18px; width:110px; height:110px; border-radius:14px;
-    background:linear-gradient(135deg,#3b2a1b,#6b4423);
-    display:flex; align-items:center; justify-content:center; font-size:34px;
-    box-shadow:0 12px 30px rgba(0,0,0,0.5);
-  }
-
-  /* Demo 2: online store */
-  .demo-store{height:100%; padding:18px; background:linear-gradient(160deg,#0f1420,#121a14);}
-  .demo-store .tag{font-size:10px; letter-spacing:1.5px; color:#5eead4; font-weight:700; text-transform:uppercase;}
-  .demo-store h3{margin:6px 0 12px; font-size:18px; color:#fff;}
-  .store-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px;}
-  .store-item{
-    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:8px;
-  }
-  .store-item .thumb{
-    height:44px; border-radius:6px; margin-bottom:6px;
-  }
-  .store-item:nth-child(1) .thumb{background:linear-gradient(135deg,#22d3ee,#0891b2);}
-  .store-item:nth-child(2) .thumb{background:linear-gradient(135deg,#a78bfa,#7c3aed);}
-  .store-item:nth-child(3) .thumb{background:linear-gradient(135deg,#f472b6,#db2777);}
-  .store-item .price{font-size:11px; font-weight:700; color:#fff;}
-  .store-item .add{font-size:9.5px; color:var(--text-dim); margin-top:3px;}
-
-  /* Demo 3: 3D interactive */
+  /* Ejemplo: experiencia 3D interactiva */
   .demo-3d{
     height:100%; display:flex; align-items:center; justify-content:center;
     background:radial-gradient(400px 260px at 50% 40%, rgba(139,92,246,0.25), transparent 65%), #0c0d14;
@@ -285,10 +240,8 @@
   .demo-3d .hint{position:absolute; bottom:14px; font-size:10.5px; color:var(--text-dim);}
 
   /* ---- Maquetas de los ejemplos ---- */
-  .badge-real{background:rgba(34,211,238,0.16); color:#67e8f9; border:1px solid rgba(34,211,238,0.4);}
-  .badge-demo{background:rgba(255,255,255,0.07); color:var(--text-dim); border:1px solid var(--card-border);}
 
-  /* MADRE — proyecto real */
+  /* MADRE Trattoria */
   .demo-madre{height:100%; position:relative; overflow:hidden; background:#1c1c18;}
   .demo-madre .shot{position:absolute; inset:0; background-size:cover; background-position:center;}
   .demo-madre .veil{position:absolute; inset:0;
@@ -327,45 +280,6 @@
   .demo-dental .cta{
     display:block; text-align:center; background:#0d4f6c; color:#fff;
     font-size:9.5px; font-weight:800; padding:9px; border-radius:9px; letter-spacing:0.4px;
-  }
-
-  /* Tienda online */
-  .demo-shop{height:100%; padding:15px 17px; background:linear-gradient(165deg,#fffaf7,#f6ece6);}
-  .demo-shop .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:11px;}
-  .demo-shop .brand{font-size:11px; font-weight:800; color:#7c2d12; letter-spacing:1px;}
-  .demo-shop .cart{font-size:9px; font-weight:700; color:#7c2d12; background:#fde8dd; padding:4px 8px; border-radius:999px;}
-  .demo-shop h3{margin:0 0 10px; font-size:15px; color:#431407;}
-  .demo-shop .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
-  .demo-shop .item{background:#fff; border:1px solid #f0ddd2; border-radius:10px; overflow:hidden;}
-  .demo-shop .ph{height:46px;}
-  .demo-shop .item:nth-child(1) .ph{background:linear-gradient(140deg,#fdba74,#fb923c);}
-  .demo-shop .item:nth-child(2) .ph{background:linear-gradient(140deg,#a5b4fc,#818cf8);}
-  .demo-shop .item:nth-child(3) .ph{background:linear-gradient(140deg,#86efac,#4ade80);}
-  .demo-shop .meta{padding:6px 7px;}
-  .demo-shop .nm{font-size:8.5px; color:#7c2d12; font-weight:600;}
-  .demo-shop .pr{font-size:11px; font-weight:800; color:#431407; margin-top:2px;}
-  .demo-shop .buy{
-    margin-top:10px; display:block; text-align:center; background:#ea580c; color:#fff;
-    font-size:9.5px; font-weight:800; padding:9px; border-radius:9px;
-  }
-
-  /* Estudio de yoga */
-  .demo-yoga{height:100%; padding:15px 17px; background:linear-gradient(165deg,#1a1626,#221b33);}
-  .demo-yoga .brand{font-size:9px; letter-spacing:2px; font-weight:800; color:#c4b5fd; text-transform:uppercase;}
-  .demo-yoga h3{margin:7px 0 10px; font-size:16px; color:#fff; line-height:1.2;}
-  .demo-yoga .clase{
-    display:flex; align-items:center; justify-content:space-between;
-    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09);
-    border-radius:9px; padding:7px 10px; margin-bottom:6px;
-  }
-  .demo-yoga .nm{font-size:10px; color:#e9eaf0; font-weight:600;}
-  .demo-yoga .hr{font-size:9px; color:#a78bfa; font-weight:700;}
-  .demo-yoga .libre{font-size:8px; color:#34d399; font-weight:700;}
-  .demo-yoga .lleno{font-size:8px; color:#f87171; font-weight:700;}
-  .demo-yoga .cta{
-    margin-top:9px; display:block; text-align:center;
-    background:linear-gradient(135deg,#8b5cf6,#22d3ee); color:#0a0b0f;
-    font-size:9.5px; font-weight:800; padding:9px; border-radius:9px;
   }
 
   .example-link{
@@ -492,12 +406,11 @@
   <section id="ejemplos" class="reveal">
     <div class="section-tag">01 · Lo que podemos crear</div>
     <h2 class="section-title">Desde sitios sencillos hasta experiencias 3D avanzadas</h2>
-    <p class="section-sub">Cada negocio necesita algo distinto. Abajo verás un proyecto real que ya entregamos y varias demos del tipo de páginas que podemos construir para ti, adaptadas a tu presupuesto y objetivo.</p>
+    <p class="section-sub">Cada negocio necesita algo distinto. Abajo verás MADRE Trattoria, un sitio que ya entregamos, junto a muestras del tipo de páginas que podemos construir para ti, adaptadas a tu presupuesto y objetivo.</p>
 
     <div class="examples-grid">
 
       <div class="example-card" style="position:relative;">
-        <span class="badge badge-real">Proyecto real</span>
         <div class="browser-chrome">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="browser-url">madre-trattoria.com</span>
@@ -525,7 +438,6 @@
       </div>
 
       <div class="example-card" style="position:relative;">
-        <span class="badge badge-demo">Demo</span>
         <div class="browser-chrome">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="browser-url">clinica-ejemplo.com</span>
@@ -556,56 +468,6 @@
       </div>
 
       <div class="example-card" style="position:relative;">
-        <span class="badge badge-demo">Demo</span>
-        <div class="browser-chrome">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="browser-url">tienda-ejemplo.com</span>
-        </div>
-        <div class="demo-body">
-          <div class="demo-shop">
-            <div class="top">
-              <span class="brand">ATELIER</span>
-              <span class="cart">🛒 3</span>
-            </div>
-            <h3>Nueva colección</h3>
-            <div class="grid">
-              <div class="item"><div class="ph"></div><div class="meta"><div class="nm">Bolso lino</div><div class="pr">$24</div></div></div>
-              <div class="item"><div class="ph"></div><div class="meta"><div class="nm">Chaqueta</div><div class="pr">$39</div></div></div>
-              <div class="item"><div class="ph"></div><div class="meta"><div class="nm">Camisa</div><div class="pr">$18</div></div></div>
-            </div>
-            <span class="buy">FINALIZAR COMPRA</span>
-          </div>
-        </div>
-        <div class="example-caption">
-          <h4>Tienda o catálogo online</h4>
-          <p>Muestra y vende tus productos las 24 horas, con catálogo, precios y salida directa a carrito o WhatsApp.</p>
-        </div>
-      </div>
-
-      <div class="example-card" style="position:relative;">
-        <span class="badge badge-demo">Demo</span>
-        <div class="browser-chrome">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="browser-url">estudio-ejemplo.com</span>
-        </div>
-        <div class="demo-body">
-          <div class="demo-yoga">
-            <div class="brand">Estudio · Bienestar</div>
-            <h3>Reserva tu clase de la semana</h3>
-            <div class="clase"><span class="nm">Yoga Flow</span><span class="hr">7:00 AM</span><span class="libre">6 cupos</span></div>
-            <div class="clase"><span class="nm">Pilates</span><span class="hr">9:30 AM</span><span class="libre">2 cupos</span></div>
-            <div class="clase"><span class="nm">Funcional</span><span class="hr">6:00 PM</span><span class="lleno">Lleno</span></div>
-            <span class="cta">RESERVAR CUPO</span>
-          </div>
-        </div>
-        <div class="example-caption">
-          <h4>Estudio, gimnasio o academia</h4>
-          <p>Horarios de clases con cupos en tiempo real, planes y reserva directa. Menos mensajes preguntando "¿queda puesto?".</p>
-        </div>
-      </div>
-
-      <div class="example-card" style="position:relative;">
-        <span class="badge badge-3d">Avanzado 3D</span>
         <div class="browser-chrome">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="browser-url">tumarca.com/experiencia</span>
