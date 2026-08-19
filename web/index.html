@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÉRTICE — Estudio Web | Portafolio</title>
+<meta name="description" content="Estudio de diseño y desarrollo web a medida. Creamos páginas para negocios y marcas, desde sitios profesionales hasta experiencias interactivas 3D.">
+<meta name="theme-color" content="#0a0b0f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VÉRTICE — Estudio Web">
+<meta property="og:description" content="Tu negocio merece una página que venda, no solo que se vea bonita.">
+<meta property="og:locale" content="es_VE">
+<style>
+  :root{
+    --bg:#0a0b0f;
+    --bg-soft:#101219;
+    --card:#12141c;
+    --card-border:rgba(255,255,255,0.08);
+    --text:#e9eaf0;
+    --text-dim:#9a9db0;
+    --accent1:#8b5cf6;
+    --accent2:#22d3ee;
+    --accent-grad: linear-gradient(135deg,#8b5cf6 0%, #22d3ee 100%);
+    --green:#34d399;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* Background glow */
+  .glow{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 15% 10%, rgba(139,92,246,0.18), transparent 60%),
+      radial-gradient(600px 400px at 85% 20%, rgba(34,211,238,0.14), transparent 60%),
+      radial-gradient(800px 500px at 50% 100%, rgba(139,92,246,0.10), transparent 60%);
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px);
+    background:rgba(10,11,15,0.75);
+    border-bottom:1px solid var(--card-border);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-weight:800; font-size:19px; letter-spacing:0.5px;
+    display:flex; align-items:center; gap:9px;
+  }
+  .logo .dot{
+    width:11px;height:11px;border-radius:3px;
+    background:var(--accent-grad);
+    transform:rotate(45deg);
+    box-shadow:0 0 16px rgba(139,92,246,0.7);
+  }
+  .logo span.sub{color:var(--text-dim); font-weight:400; font-size:13px; margin-left:4px;}
+  nav.links{display:flex; gap:28px; font-size:14.5px; color:var(--text-dim);}
+  nav.links a:hover{color:var(--text);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 20px; border-radius:999px;
+    font-weight:600; font-size:14.5px;
+    border:1px solid var(--card-border);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    cursor:pointer;
+  }
+  .btn-primary{
+    background:var(--accent-grad); color:#0a0b0f; border:none;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(139,92,246,0.35);}
+  .btn-ghost{background:transparent; color:var(--text);}
+  .btn-ghost:hover{border-color:rgba(255,255,255,0.25); transform:translateY(-2px);}
+  /* El header es sticky: evita que tape el titulo al saltar por ancla. */
+  section[id]{scroll-margin-top:86px;}
+
+  /* Boton hamburguesa: solo visible cuando la navegacion horizontal no cabe. */
+  .menu-btn{
+    display:none; background:transparent; border:1px solid var(--card-border);
+    border-radius:12px; padding:9px 11px; cursor:pointer; color:var(--text);
+    line-height:0; transition:border-color .2s, background .2s;
+  }
+  .menu-btn:hover{border-color:rgba(255,255,255,0.22); background:rgba(255,255,255,0.04);}
+  .menu-btn span{
+    display:block; width:20px; height:2px; border-radius:2px;
+    background:var(--text); transition:transform .28s, opacity .2s;
+  }
+  .menu-btn span + span{margin-top:5px;}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .drawer-backdrop{
+    position:fixed; inset:0; z-index:60; background:rgba(5,6,10,0.7);
+    backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .drawer-backdrop.open{opacity:1; pointer-events:auto;}
+
+  .drawer{
+    position:fixed; top:0; right:0; z-index:70; height:100%;
+    width:min(84%, 320px); transform:translateX(100%); transition:transform .3s ease;
+    background:var(--bg-soft); border-left:1px solid var(--card-border);
+    display:flex; flex-direction:column; padding:20px 22px;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:22px;}
+  .drawer-close{
+    background:transparent; border:1px solid var(--card-border); color:var(--text);
+    border-radius:10px; width:34px; height:34px; font-size:18px; cursor:pointer;
+  }
+  .drawer-close:hover{border-color:rgba(255,255,255,0.22);}
+  .drawer nav{display:flex; flex-direction:column; gap:4px;}
+  .drawer nav a{
+    padding:13px 10px; border-radius:12px; font-size:16px; color:var(--text-dim);
+    transition:background .2s, color .2s;
+  }
+  .drawer nav a:hover, .drawer nav a.active{background:rgba(255,255,255,0.05); color:var(--text);}
+  .drawer .btn{margin-top:auto;}
+
+  /* Enlace activo segun la seccion visible. */
+  nav.links a.active{color:var(--text);}
+
+  @media (max-width:760px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .nav-inner > a.btn-primary{display:none;}
+  }
+
+  /* Respeta a quien prefiere menos movimiento. */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .drawer, .drawer-backdrop, .tilt-card{transition:none;}
+  }
+
+  /* HERO */
+  .hero{
+    padding:110px 0 90px;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 16px; border-radius:999px;
+    border:1px solid var(--card-border);
+    background:var(--card);
+    color:var(--text-dim); font-size:13px; font-weight:600;
+    margin-bottom:26px;
+  }
+  .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--green); box-shadow:0 0 8px var(--green);}
+  h1.hero-title{
+    font-size:clamp(34px, 5.6vw, 62px);
+    font-weight:800; letter-spacing:-1.2px; margin:0 0 20px;
+    line-height:1.08;
+  }
+  h1.hero-title .grad{
+    background:var(--accent-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    max-width:640px; margin:0 auto 38px; color:var(--text-dim); font-size:17.5px;
+  }
+  .hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  section{padding:100px 0; position:relative;}
+  .section-tag{
+    color:var(--accent2); font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px;
+  }
+  h2.section-title{
+    font-size:clamp(26px,3.4vw,38px); font-weight:800; letter-spacing:-0.6px; margin:0 0 16px; max-width:640px;
+  }
+  p.section-sub{color:var(--text-dim); max-width:560px; font-size:16px; margin-bottom:52px;}
+
+  /* EXAMPLES GRID */
+  .examples-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  @media (max-width:980px){ .examples-grid{grid-template-columns:1fr;} }
+
+  .example-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .example-card:hover{transform:translateY(-6px); border-color:rgba(255,255,255,0.18); box-shadow:0 20px 50px rgba(0,0,0,0.45);}
+  .browser-chrome{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 14px; background:rgba(255,255,255,0.03); border-bottom:1px solid var(--card-border);
+  }
+  .browser-chrome .dot{width:9px;height:9px;border-radius:50%;}
+  .browser-chrome .dot:nth-child(1){background:#ff5f57;}
+  .browser-chrome .dot:nth-child(2){background:#febc2e;}
+  .browser-chrome .dot:nth-child(3){background:#28c840;}
+  .browser-url{
+    margin-left:8px; font-size:11.5px; color:var(--text-dim);
+    background:rgba(255,255,255,0.04); padding:4px 10px; border-radius:6px; flex:1;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .badge{
+    position:absolute; top:14px; right:14px; z-index:5;
+    font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px;
+    text-transform:uppercase; letter-spacing:0.5px;
+  }
+  .badge-normal{background:rgba(52,211,153,0.15); color:var(--green); border:1px solid rgba(52,211,153,0.3);}
+  .badge-3d{background:rgba(139,92,246,0.18); color:#c4b5fd; border:1px solid rgba(139,92,246,0.4);}
+
+  .demo-body{position:relative; height:270px; overflow:hidden;}
+
+  /* Demo 1: local business */
+  .demo-cafe{
+    height:100%; padding:22px;
+    background:
+      radial-gradient(300px 180px at 80% 0%, rgba(251,191,36,0.15), transparent 60%),
+      linear-gradient(160deg,#1b1410,#161a12);
+  }
+  .demo-cafe .tag{font-size:10px; letter-spacing:1.5px; color:#f6c453; font-weight:700; text-transform:uppercase;}
+  .demo-cafe h3{margin:8px 0 6px; font-size:22px; color:#fff;}
+  .demo-cafe p{margin:0 0 16px; font-size:12.5px; color:#c9c2b4; max-width:220px;}
+  .demo-cafe .mini-btn{
+    display:inline-block; padding:8px 16px; border-radius:8px; font-size:12px; font-weight:700;
+    background:linear-gradient(135deg,#f6c453,#e08a2b); color:#241a08;
+  }
+  .demo-cafe .float-img{
+    position:absolute; right:18px; bottom:18px; width:110px; height:110px; border-radius:14px;
+    background:linear-gradient(135deg,#3b2a1b,#6b4423);
+    display:flex; align-items:center; justify-content:center; font-size:34px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.5);
+  }
+
+  /* Demo 2: online store */
+  .demo-store{height:100%; padding:18px; background:linear-gradient(160deg,#0f1420,#121a14);}
+  .demo-store .tag{font-size:10px; letter-spacing:1.5px; color:#5eead4; font-weight:700; text-transform:uppercase;}
+  .demo-store h3{margin:6px 0 12px; font-size:18px; color:#fff;}
+  .store-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px;}
+  .store-item{
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:8px;
+  }
+  .store-item .thumb{
+    height:44px; border-radius:6px; margin-bottom:6px;
+  }
+  .store-item:nth-child(1) .thumb{background:linear-gradient(135deg,#22d3ee,#0891b2);}
+  .store-item:nth-child(2) .thumb{background:linear-gradient(135deg,#a78bfa,#7c3aed);}
+  .store-item:nth-child(3) .thumb{background:linear-gradient(135deg,#f472b6,#db2777);}
+  .store-item .price{font-size:11px; font-weight:700; color:#fff;}
+  .store-item .add{font-size:9.5px; color:var(--text-dim); margin-top:3px;}
+
+  /* Demo 3: 3D interactive */
+  .demo-3d{
+    height:100%; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(400px 260px at 50% 40%, rgba(139,92,246,0.25), transparent 65%), #0c0d14;
+    perspective:900px;
+  }
+  .tilt-card{
+    width:150px; height:150px; border-radius:22px;
+    background:linear-gradient(135deg, rgba(139,92,246,0.9), rgba(34,211,238,0.75));
+    position:relative;
+    transform-style:preserve-3d;
+    box-shadow:0 25px 60px rgba(139,92,246,0.35);
+    transition:transform .1s ease-out;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tilt-card .inner{
+    position:absolute; inset:14px; border-radius:16px;
+    background:rgba(10,11,15,0.55); backdrop-filter:blur(2px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:translateZ(28px);
+  }
+  .tilt-card .inner span.cube{font-size:30px;}
+  .tilt-card .inner small{color:#e9eaf0; font-size:10px; margin-top:6px; letter-spacing:1px; font-weight:700;}
+  .demo-3d .hint{position:absolute; bottom:14px; font-size:10.5px; color:var(--text-dim);}
+
+  .example-caption{padding:20px 22px 24px;}
+  .example-caption h4{margin:0 0 6px; font-size:16.5px; font-weight:700;}
+  .example-caption p{margin:0; color:var(--text-dim); font-size:13.5px;}
+
+  /* BENEFITS */
+  .benefits-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  @media (max-width:980px){ .benefits-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .benefits-grid{grid-template-columns:1fr;} }
+  .benefit-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:16px; padding:26px;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .benefit-card:hover{transform:translateY(-4px); border-color:rgba(139,92,246,0.4);}
+  .benefit-icon{
+    width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:var(--accent-grad); font-size:20px; margin-bottom:16px;
+  }
+  .benefit-card h4{margin:0 0 8px; font-size:16px;}
+  .benefit-card p{margin:0; color:var(--text-dim); font-size:13.8px;}
+
+  /* PROCESS */
+  .process-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px; counter-reset:step;
+  }
+  @media (max-width:900px){ .process-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .process-grid{grid-template-columns:1fr;} }
+  .step{
+    background:var(--card); border:1px solid var(--card-border); border-radius:16px; padding:24px; position:relative;
+  }
+  .step .num{
+    font-size:34px; font-weight:800; background:var(--accent-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:10px; display:block;
+  }
+  .step h4{margin:0 0 8px; font-size:15.5px;}
+  .step p{margin:0; color:var(--text-dim); font-size:13.3px;}
+
+  .trust-strip{
+    margin-top:52px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
+    color:var(--text-dim); font-size:13px;
+  }
+  .trust-strip span{
+    padding:8px 16px; border-radius:999px; border:1px solid var(--card-border); background:var(--bg-soft);
+  }
+
+  /* CTA FINAL */
+  .cta-final{
+    text-align:center; border-radius:28px; margin:0 24px; padding:70px 24px;
+    background:linear-gradient(160deg, rgba(139,92,246,0.14), rgba(34,211,238,0.08));
+    border:1px solid var(--card-border);
+    max-width:1132px; margin-left:auto; margin-right:auto;
+  }
+  .cta-final h2{font-size:clamp(24px,3.6vw,36px); margin:0 0 14px; font-weight:800;}
+  .cta-final p{color:var(--text-dim); max-width:480px; margin:0 auto 30px;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn-lg{padding:14px 26px; font-size:15.5px;}
+
+  footer{
+    padding:50px 24px 34px; text-align:center; color:var(--text-dim); font-size:13px; margin-top:60px;
+    border-top:1px solid var(--card-border);
+  }
+  footer .fl{display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px; color:var(--text);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>VÉRTICE<span class="sub">Estudio Web</span></div>
+    <nav class="links">
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-primary" id="navWhats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+  <div class="drawer-head">
+    <div class="logo"><span class="dot"></span>VÉRTICE</div>
+    <button class="drawer-close" id="drawerClose" aria-label="Cerrar menú">&times;</button>
+  </div>
+  <nav>
+    <a href="#ejemplos">Ejemplos</a>
+    <a href="#beneficios">Beneficios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn btn-primary" id="drawerWhats" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+</aside>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow"><span class="pulse"></span> Diseño y desarrollo web a medida</div>
+    <h1 class="hero-title">Tu negocio merece una <span class="grad">página que venda</span>, no solo que se vea bonita</h1>
+    <p class="hero-sub">Creamos páginas web para negocios y marcas: desde sitios simples y profesionales hasta experiencias avanzadas con efectos 3D. Aquí puedes ver ejemplos reales de lo que podemos construir para ti.</p>
+    <div class="hero-ctas">
+      <a href="#ejemplos" class="btn btn-primary btn-lg">Ver ejemplos</a>
+      <a href="#contacto" class="btn btn-ghost btn-lg">Hablar por WhatsApp</a>
+    </div>
+  </section>
+
+  <section id="ejemplos" class="reveal">
+    <div class="section-tag">01 · Lo que podemos crear</div>
+    <h2 class="section-title">Desde sitios sencillos hasta experiencias 3D avanzadas</h2>
+    <p class="section-sub">Cada negocio necesita algo distinto. Estos son ejemplos del tipo de páginas que podemos desarrollar para ti, adaptadas a tu presupuesto y objetivo.</p>
+
+    <div class="examples-grid">
+
+      <div class="example-card" style="position:relative;">
+        <span class="badge badge-normal">Normal</span>
+        <div class="browser-chrome">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="browser-url">tunegocio.com</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-cafe">
+            <div class="tag">Café Aroma</div>
+            <h3>Buen café,<br>buena gente.</h3>
+            <p>Página para negocios locales: horarios, ubicación y reservas en un solo lugar.</p>
+            <span class="mini-btn">Reservar mesa</span>
+            <div class="float-img">☕</div>
+          </div>
+        </div>
+        <div class="example-caption">
+          <h4>Sitio para negocio local</h4>
+          <p>Ideal para restaurantes, clínicas, estudios o servicios: presentación clara, contacto directo y buena primera impresión.</p>
+        </div>
+      </div>
+
+      <div class="example-card" style="position:relative;">
+        <span class="badge badge-normal">Normal</span>
+        <div class="browser-chrome">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="browser-url">tutienda.com</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-store">
+            <div class="tag">Tienda Online</div>
+            <h3>Nueva colección</h3>
+            <div class="store-grid">
+              <div class="store-item"><div class="thumb"></div><div class="price">$24</div><div class="add">+ Agregar</div></div>
+              <div class="store-item"><div class="thumb"></div><div class="price">$39</div><div class="add">+ Agregar</div></div>
+              <div class="store-item"><div class="thumb"></div><div class="price">$18</div><div class="add">+ Agregar</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="example-caption">
+          <h4>Tienda / catálogo online</h4>
+          <p>Muestra y vende tus productos 24/7, con catálogo, precios y botón directo a WhatsApp o carrito.</p>
+        </div>
+      </div>
+
+      <div class="example-card" style="position:relative;">
+        <span class="badge badge-3d">Avanzado 3D</span>
+        <div class="browser-chrome">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="browser-url">tumarca.com/experiencia</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-3d" id="tiltZone">
+            <div class="tilt-card" id="tiltCard">
+              <div class="inner"><span class="cube">🔺</span><small>MUEVE EL MOUSE</small></div>
+            </div>
+            <div class="hint">Interactúa con la tarjeta →</div>
+          </div>
+        </div>
+        <div class="example-caption">
+          <h4>Experiencia interactiva 3D</h4>
+          <p>Para marcas que quieren destacar: animaciones, profundidad y movimiento que reaccionan al usuario.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="beneficios" class="reveal">
+    <div class="section-tag">02 · Qué ganas tú</div>
+    <h2 class="section-title">Tener tu propia página web cambia cómo te ve tu cliente</h2>
+    <p class="section-sub">No es solo "tener una página bonita". Es una herramienta que trabaja para tu negocio incluso cuando tú no estás.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">📈</div>
+        <h4>Más clientes</h4>
+        <p>Tu negocio queda visible las 24 horas. Alguien puede encontrarte y escribirte a cualquier hora, no solo cuando estás en línea en redes.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏆</div>
+        <h4>Imagen más profesional</h4>
+        <p>Una página propia genera más confianza que solo una cuenta de redes sociales. El cliente siente que está tratando con un negocio serio.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔍</div>
+        <h4>Te encuentran en Google</h4>
+        <p>Mejor visibilidad en buscadores: cuando alguien busca lo que tú vendes, tienes más oportunidad de aparecer y ser elegido.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌐</div>
+        <h4>No dependes solo de redes</h4>
+        <p>Tu página es tuya. No depende del algoritmo de Instagram o Facebook para que la gente te vea.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💬</div>
+        <h4>Contacto directo y ordenado</h4>
+        <p>Botones de WhatsApp, formularios y catálogos organizados: el cliente encuentra lo que busca sin tener que preguntarte todo por chat.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h4>Ventaja frente a tu competencia</h4>
+        <p>Muchos negocios similares al tuyo todavía no tienen página propia. Tenerla te pone un paso adelante.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="reveal">
+    <div class="section-tag">03 · Cómo trabajamos</div>
+    <h2 class="section-title">De la idea a tu página lista, en cuatro pasos simples</h2>
+    <p class="section-sub">Sin complicaciones ni tecnicismos. Te acompañamos en todo el proceso.</p>
+
+    <div class="process-grid">
+      <div class="step">
+        <span class="num">01</span>
+        <h4>Conversamos tu idea</h4>
+        <p>Nos cuentas qué necesitas, cómo es tu negocio y a quién le vendes.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h4>Diseño a tu medida</h4>
+        <p>Te mostramos una propuesta visual acorde a tu marca antes de programar nada.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h4>Desarrollo y ajustes</h4>
+        <p>Construimos la página y la revisamos juntos hasta que quede exactamente como quieres.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h4>Entrega y soporte</h4>
+        <p>Tu página queda lista y funcionando, con acompañamiento después de la entrega.</p>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <span>✔ Diseño 100% adaptado a celular</span>
+      <span>✔ Optimizado para buscadores</span>
+      <span>✔ Entregas en días, no meses</span>
+      <span>✔ Revisiones incluidas</span>
+    </div>
+  </section>
+
+</div>
+
+<section id="contacto" class="reveal">
+  <div class="cta-final">
+    <h2>¿Listo para que tu negocio tenga la página que se merece?</h2>
+    <p>Escríbenos y cuéntanos tu idea. Te respondemos rápido y sin compromiso.</p>
+    <div class="cta-row">
+      <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-lg">📱 Escribir por WhatsApp</a>
+      <a id="mailBtn" href="#" class="btn btn-ghost btn-lg">✉️ Enviar un correo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl"><span class="dot" style="width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,#8b5cf6,#22d3ee);transform:rotate(45deg);"></span> VÉRTICE — Estudio Web</div>
+  <div>Portafolio de ejemplo · Personalízalo con tus propios proyectos y datos</div>
+  <div style="margin-top:6px;">© <span id="year"></span> · WhatsApp: +58 412-909-1889 · astudillo_m@icloud.com</div>
+</footer>
+
+<script>
+  // Contact links
+  const waNumber = "584129091889";
+  const waMessage = encodeURIComponent("Hola, vi tu portafolio y me interesa una página web para mi negocio.");
+  const waLink = "https://wa.me/" + waNumber + "?text=" + waMessage;
+  document.getElementById("waBtn").href = waLink;
+  document.getElementById("navWhats").href = waLink;
+  document.getElementById("drawerWhats").href = waLink;
+  document.getElementById("mailBtn").href = "mailto:astudillo_m@icloud.com?subject=" + encodeURIComponent("Quiero una página web") + "&body=" + encodeURIComponent("Hola, me interesa cotizar una página web para mi negocio.");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Menu movil: accesible, bloquea el scroll de fondo y devuelve el foco.
+  const menuBtn = document.getElementById("menuBtn");
+  const drawer = document.getElementById("drawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  const drawerClose = document.getElementById("drawerClose");
+
+  const menuAbierto = () => drawer.classList.contains("open");
+
+  function abrirMenu() {
+    drawer.classList.add("open");
+    drawerBackdrop.classList.add("open");
+    menuBtn.setAttribute("aria-expanded", "true");
+    menuBtn.setAttribute("aria-label", "Cerrar menú");
+    document.body.style.overflow = "hidden";
+    drawer.querySelector("a").focus();
+  }
+
+  function cerrarMenu() {
+    if (!menuAbierto()) return;
+    drawer.classList.remove("open");
+    drawerBackdrop.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Abrir menú");
+    document.body.style.overflow = "";
+    menuBtn.focus();
+  }
+
+  menuBtn.addEventListener("click", () => (menuAbierto() ? cerrarMenu() : abrirMenu()));
+  drawerClose.addEventListener("click", cerrarMenu);
+  drawerBackdrop.addEventListener("click", cerrarMenu);
+  drawer.querySelectorAll("nav a").forEach(a => a.addEventListener("click", cerrarMenu));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenu(); });
+
+  // Marca en la navegacion la seccion que se esta viendo.
+  const secciones = [...document.querySelectorAll("section[id]")];
+  const enlacesNav = [...document.querySelectorAll('header.nav nav.links a[href^="#"], .drawer nav a[href^="#"]')];
+  if (secciones.length && enlacesNav.length) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        enlacesNav.forEach(a => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secciones.forEach(s => spy.observe(s));
+  }
+
+  // 3D tilt interaction
+  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tiltZone = document.getElementById("tiltZone");
+  const tiltCard = document.getElementById("tiltCard");
+  if (tiltZone && tiltCard && !sinMovimiento) {
+    tiltZone.addEventListener("mousemove", (e) => {
+      const rect = tiltZone.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `perspective(900px) rotateY(${x * 34}deg) rotateX(${-y * 34}deg) scale(1.05)`;
+    });
+    tiltZone.addEventListener("mouseleave", () => {
+      tiltCard.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)";
+    });
+    tiltZone.addEventListener("touchmove", (e) => {
+      const t = e.touches[0];
+      const rect = tiltZone.getBoundingClientRect();
+      const x = (t.clientX - rect.left) / rect.width - 0.5;
+      const y = (t.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `perspective(900px) rotateY(${x * 34}deg) rotateX(${-y * 34}deg) scale(1.05)`;
+    }, {passive:true});
+  }
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
