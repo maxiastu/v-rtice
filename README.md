@@ -57,5 +57,10 @@ automáticamente. El directorio público es `web/`, definido en `vercel.json`.
 
 ## Pendiente
 
-Los tres ejemplos de la sección "Lo que podemos crear" son maquetas decorativas, no
-proyectos reales. Sustituirlos por trabajos propios cuando los haya.
+Los ejemplos marcados como "Demo" son maquetas de muestra, no proyectos de clientes
+reales. Solo MADRE Trattoria lleva la etiqueta "Proyecto real". Mantener esa
+distinción al añadir trabajos nuevos: presentar una demo como cliente real es
+engañoso y se cae en cuanto alguien pide una referencia.
+
+La tarjeta de MADRE muestra un enlace "Ver el sitio" en cuanto se rellene la
+constante `madreUrl` en el script de `web/index.html` con la URL de Vercel.
